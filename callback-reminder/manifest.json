@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Callback Reminder for Jira",
+  "version": "1.7.0",
+  "description": "Never forget a promised callback. Grabs the ticket from the current Jira tab and alarms you loudly at the set time.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications",
+    "activeTab",
+    "offscreen",
+    "unlimitedStorage",
+    "scripting",
+    "system.display",
+    "downloads",
+    "downloads.ui"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Callback Reminder (Alt+Shift+R)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Open Callback Reminder"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}

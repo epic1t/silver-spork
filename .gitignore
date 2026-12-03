@@ -1,0 +1,6 @@
+# MediaGrab: downloaded tools and local settings
+media-grab/bin/
+media-grab/settings.json
+
+# private sound files (not ours to publish)
+callback-reminder/sounds/*.mp3

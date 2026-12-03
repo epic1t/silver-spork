@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Callback</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="base.css">
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; padding: 14px 16px 14px; overflow: hidden; border-top: 3px solid var(--accent); }
+  body.late { border-top-color: var(--danger); }
+
+  .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .head .ic { width: 14px; height: 14px; color: var(--accent); }
+  .late .head .ic { color: var(--danger); }
+  .head .late-by { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .late .late-by { color: var(--danger); }
+
+  .key { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  a.key:hover { text-decoration: underline; }
+  .who { margin-top: 2px; font-size: 18px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .org { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .phone { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 7px 8px 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+  .phone .ic { color: var(--muted); }
+  .phone span { flex: 1; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .phone.none span { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .copy { height: 26px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font-size: 12px; }
+  .copy:hover { background: var(--surface-2); color: var(--text); }
+
+  .actions { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; }
+  .actions .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+  .actions .primary { flex: 1; justify-content: center; }
+  .actions .btn .ic { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <i data-icon="phone"></i>
+    <span id="when">Callback</span>
+    <span id="lateBy" class="late-by"></span>
+  </div>
+  <a id="key" class="key"></a>
+  <div id="who" class="who"></div>
+  <div id="org" class="org"></div>
+  <div id="phoneBox" class="phone">
+    <i data-icon="phone"></i>
+    <span id="phone"></span>
+    <button id="copy" class="copy" title="Copy number">Copy</button>
+  </div>
+  <div class="actions">
+    <button id="done" class="btn primary"><i data-icon="check"></i>Done</button>
+    <button class="btn" data-snooze="5">+5 min</button>
+    <button class="btn" data-snooze="15">+15 min</button>
+    <button id="mute" class="btn" title="Mute sound"><i data-icon="volume"></i></button>
+  </div>
+  <script src="icons.js"></script>
+  <script src="time.js"></script>
+  <script src="alert.js"></script>
+</body>
+</html>

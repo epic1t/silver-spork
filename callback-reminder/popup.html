@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo"><i data-icon="phone"></i></span>
+      <div>
+        <div class="app">Callbacks</div>
+        <div id="next" class="next">Nothing scheduled</div>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button id="popOut" class="icon-btn" title="Open in its own window (stays open)"><i data-icon="popout"></i></button>
+      <button id="themeToggle" class="icon-btn" title="Switch light / dark">
+        <i data-icon="moon" class="theme-dark-hide"></i>
+        <i data-icon="sun" class="theme-light-hide"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="permBar" class="bar" hidden>
+    <span>Allow access to your Jira so this window follows the ticket you open.</span>
+    <button id="permAllow" class="bar-btn">Allow</button>
+  </div>
+  <div id="draftBar" class="bar" hidden>
+    <span>Unsaved entry restored.</span>
+    <button id="draftDiscard" class="bar-btn">Discard</button>
+  </div>
+
+  <form id="form" class="panel" autocomplete="off">
+    <div class="field">
+      <label for="label">Ticket</label>
+      <input id="label" placeholder="SD-1234 – Printer not working" required>
+    </div>
+
+    <dl id="details" class="details" hidden>
+      <dt><i data-icon="user"></i>Reporter</dt><dd id="dReporter">–</dd>
+      <dt><i data-icon="users"></i>Participants</dt><dd id="dParticipants">–</dd>
+      <dt><i data-icon="building"></i>Organisation</dt><dd id="dOrgs">–</dd>
+    </dl>
+
+    <div class="field">
+      <label for="time">Time <span class="hint">14 · 14:30 · +15 · +1h</span></label>
+      <div class="time-row">
+        <input id="time" placeholder="14:00" required>
+        <div class="seg">
+          <button type="button" data-add="+15">+15</button>
+          <button type="button" data-add="+30">+30</button>
+          <button type="button" data-add="+60">+1h</button>
+        </div>
+        <button type="button" id="dateBtn" class="date-btn" title="Pick a day">
+          <i data-icon="calendar"></i><span id="dateLabel">Calendar</span>
+          <input type="date" id="date" tabindex="-1">
+        </button>
+      </div>
+      <div id="preview" class="preview"></div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" placeholder="079 123 45 67" inputmode="tel">
+      </div>
+      <div class="field">
+        <label for="note">Note <span class="hint">optional</span></label>
+        <input id="note" placeholder="Check if the fix worked">
+      </div>
+    </div>
+
+    <div class="form-foot">
+      <label class="switch">
+        <input type="checkbox" id="pre" checked>
+        <span class="track"></span>
+        Heads-up 5 min before
+      </label>
+      <button type="submit" class="btn primary">Schedule <kbd>↵</kbd></button>
+    </div>
+  </form>
+
+  <section class="list-wrap">
+    <div class="section-head">
+      <h2>Scheduled <span id="count" class="count"></span></h2>
+      <button id="clearDone" class="text-btn">Clear done</button>
+    </div>
+    <ul id="list"></ul>
+  </section>
+
+  <footer class="bottom-bar">
+    <label class="sound">
+      <i data-icon="volume"></i>
+      <select id="soundSelect" title="Alarm sound"></select>
+    </label>
+    <button id="openSettings" class="icon-btn" title="Settings, backup & call log"><i data-icon="sliders"></i></button>
+  </footer>
+
+  <script src="icons.js"></script>
+  <script src="time.js"></script>
+  <script src="sounds.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
