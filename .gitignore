@@ -2,5 +2,5 @@
 media-grab/bin/
 media-grab/settings.json
 
-# private sound files (not ours to publish)
+# private sound files (not mine to publish)
 callback-reminder/sounds/*.mp3
